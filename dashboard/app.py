@@ -1,14 +1,21 @@
 # dashboard/app.py
+from asyncio.log import logger
+
 import streamlit as st
 import pandas as pd
 
 from alerts import send_alert
 from backtest.config.portfolio import ASSETS
+from core import allocation
 from core.allocation import target_weights
+from core.retry import retry
+from core.safe_run import safe_execute
+from execution.router import execute_trade
 
-st.set_page_config(page_title="AI Trading Dashboard", layout="wide")
 
-st.title("AI Trading Bot Dashboard")
+st.set_page_config(page_title="Trade Botz", layout="wide")
+
+st.title("TradeBot")
 
 col1, col2 = st.columns([0.9, 0.1])
 with col1:
@@ -196,8 +203,8 @@ if 'backtest_results' in st.session_state:
 
 # Trade allocation limits
 MAX_TRADES = 3
-if 'allocations' in locals() and allocations:
-    allocations = allocations[:MAX_TRADES]
+if 'allocations' in locals() and allocation:
+    allocations = allocation[:MAX_TRADES]
 
 import pandas as pd
 
@@ -388,7 +395,7 @@ if not pnl_df.empty:
     if worst['pnl'] < -500:
         st.warning(f" Loss Alert: {worst['symbol']} losing heavily (${worst['pnl']:.2f})")
         try:
-            from alerts.telegram_alert import send_alert
+            from alerts import send_alert
             send_alert(f"Loss Alert: {worst['symbol']} losing ${abs(worst['pnl']):.2f}")
         except Exception as e:
             st.error(f"Could not send alert: {str(e)}")
@@ -408,7 +415,32 @@ if st.button("Run Analysis"):
 from streamlit_autorefresh import st_autorefresh
 
 st_autorefresh(interval=5000, key="datarefresh")
-    
+
+from core.logger import get_logger
+log = get_logger("engine")
+
+log.info("Engine started")
+
+safe_execute(execute_trade, ...)
+
+
+LIVE_TRADING = False
+
+if LIVE_TRADING:
+    execute_trade(...)
+else:
+    logger.info("SIMULATED TRADE")
     
 
 
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+API_KEY = os.getenv("34045055")
+API_SECRET = os.getenv("828ff804cf9498431156cdbe6f039127")
+TELEGRAM_TOKEN = os.getenv("8780563115:AAHw9RyDfG")
+
+
+logger.info("Bot heartbeat: running")

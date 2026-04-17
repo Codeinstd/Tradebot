@@ -3,7 +3,8 @@ import streamlit as st
 from xgboost import XGBClassifier
 
 @st.cache_resource
-def train_xgb_model_cached(df):
+def train_xgb_model(df):
+    return train_xgb_model(df)
 
     df['target'] = (df['close'].shift(-1) > df['close']).astype(int)
     df = df.dropna()
@@ -26,6 +27,8 @@ def train_xgb_model_cached(df):
     model.fit(X, y)
 
     return model, features
+    
+    
 
 
 

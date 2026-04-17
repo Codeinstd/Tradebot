@@ -16,3 +16,9 @@ print("Signal:", signal)
 # Send test alert
 send_alert("Test message from your AI bot")
 
+
+from core.logger import get_logger
+log = get_logger("engine")
+
+log.info("Engine started")
+

@@ -1,0 +1,29 @@
+2026-04-16 14:42:22,145 | INFO | engine | Engine started
+2026-04-16 14:42:29,799 | ERROR | safety | Error in execute_trade: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+Traceback (most recent call last):
+  File "/Users/dave/Desktop/TradeBot/core/safe_run.py", line 8, in safe_execute
+    return fn(*args, **kwargs)
+TypeError: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+2026-04-16 14:42:29,819 | INFO | engine | Engine started
+2026-04-16 14:44:38,245 | INFO | engine | Engine started
+2026-04-16 14:44:44,274 | ERROR | safety | Error in execute_trade: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+Traceback (most recent call last):
+  File "/Users/dave/Desktop/TradeBot/core/safe_run.py", line 8, in safe_execute
+    return fn(*args, **kwargs)
+TypeError: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+2026-04-16 14:44:44,276 | INFO | engine | Engine started
+2026-04-17 05:30:07,085 | INFO | engine | Engine started
+2026-04-17 05:30:13,652 | ERROR | safety | Error in execute_trade: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+Traceback (most recent call last):
+  File "/Users/dave/Desktop/TradeBot/core/safe_run.py", line 8, in safe_execute
+    return fn(*args, **kwargs)
+TypeError: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+2026-04-17 05:30:13,655 | INFO | engine | Engine started
+2026-04-17 11:43:13,011 | INFO | engine | Engine started
+2026-04-17 11:44:56,018 | INFO | engine | Engine started
+2026-04-17 11:45:01,452 | ERROR | safety | Error in execute_trade: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+Traceback (most recent call last):
+  File "/Users/dave/Desktop/TradeBot/core/safe_run.py", line 8, in safe_execute
+    return fn(*args, **kwargs)
+TypeError: execute_trade() missing 3 required positional arguments: 'signal', 'symbol', and 'amount'
+2026-04-17 11:45:01,454 | INFO | engine | Engine started

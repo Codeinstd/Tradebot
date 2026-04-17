@@ -1,10 +1,10 @@
 # models/model.py
 from turtle import st
-
+import streamlit as st
 from sklearn.ensemble import RandomForestClassifier
 import pandas as pd
 
-from models.xgb_model import train_xgb_model_cached
+from models.xgb_model import train_xgb_model
 
 def train_model(df):
     """
@@ -32,4 +32,4 @@ def train_model(df):
 
 @st.cache_resource
 def get_model(df):
-    return train_xgb_model_cached(df)
+    return train_xgb_model(df)

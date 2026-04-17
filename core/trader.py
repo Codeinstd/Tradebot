@@ -3,6 +3,7 @@ from alerts.telegram_alert import send_alert
 from execution.router import execute_trade
 from risk.risk_manager import position_size
 
+
 def process_trade(signal, confidence, symbol, balance):
     
     if confidence <= 0.65:
@@ -20,6 +21,8 @@ Asset: {symbol}
 Action: {signal.upper()}
 Confidence: {confidence:.2f}
 Amount: {amount}
+
+
 
 Your bot just moved.
 """)

@@ -11,3 +11,25 @@ def generate_signal(df, model):
         return "sell"
     else:
         return "hold"
+    
+
+    # risk/risk_manager.py
+
+MAX_DAILY_LOSS = -0.05
+MAX_TRADE_SIZE = 0.2
+
+daily_pnl = 0
+
+
+
+def can_trade(amount, capital):
+    if amount > capital * MAX_TRADE_SIZE:
+        return False
+
+    if daily_pnl < MAX_DAILY_LOSS * capital:
+        return False
+
+    return True
+
+
+

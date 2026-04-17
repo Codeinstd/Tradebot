@@ -1,7 +1,11 @@
 # features/indicators.py
 from turtle import st
-
+import streamlit as st
 import pandas as pd
+
+from core import retry
+from core.safe_run import safe_execute
+from execution.router import execute_trade
 
 def add_indicators(df):
     df['returns'] = df['close'].pct_change()
@@ -48,3 +52,11 @@ def add_advanced_indicators(df):
 @st.cache_data
 def get_features(df):
     return add_advanced_indicators(df)
+
+safe_execute(execute_trade, ...)
+
+from core.logger import get_logger
+log = get_logger("engine")
+
+log.info("Engine started")
+
